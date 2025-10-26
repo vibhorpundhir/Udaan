@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Udaan Mahila Manch Presentation</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Inter font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+            color: #1f2937;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+        /* Slide container: Aspect ratio for presentation */
+        #presentation-container {
+            width: 100%;
+            max-width: 1000px;
+            aspect-ratio: 16 / 9;
+            position: relative;
+            background-color: #ffffff;
+            border-radius: 0.75rem;
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .slide {
+            width: 100%;
+            height: 100%;
+            padding: 4rem; /* p-16 */
+            box-sizing: border-box;
+            display: none; /* Hidden by default */
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            /* Fade-in animation */
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        .slide.active {
+            display: flex;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Navigation controls */
+        #nav-controls {
+            position: absolute;
+            bottom: 1.5rem; /* bottom-6 */
+            left: 1.5rem; /* left-6 */
+            right: 1.5rem; /* right-6 */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
+        }
+        .nav-button {
+            background-color: #4f46e5; /* indigo-600 */
+            color: white;
+            padding: 0.5rem 1.25rem; /* py-2 px-5 */
+            border-radius: 9999px; /* rounded-full */
+            font-weight: 500; /* medium */
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .nav-button:hover {
+            background-color: #4338ca; /* indigo-700 */
+        }
+        .nav-button:disabled {
+            background-color: #a5b4fc; /* indigo-300 */
+            cursor: not-allowed;
+        }
+        #slide-counter {
+            font-size: 0.875rem; /* text-sm */
+            color: #6b7280; /* gray-500 */
+            font-weight: 500;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+                align-items: flex-start;
+                min-height: 90vh; /* Adjust height for mobile */
+            }
+            #presentation-container {
+                max-width: 100%;
+                aspect-ratio: unset; /* Remove aspect ratio on mobile */
+                height: 80vh; /* Use viewport height */
+            }
+            .slide {
+                padding: 2rem; /* p-8 */
+            }
+            #nav-controls {
+                bottom: 1rem;
+                left: 1rem;
+                right: 1rem;
+            }
+            .nav-button {
+                padding: 0.5rem 1rem; /* py-2 px-4 */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Main Presentation Container -->
+    <main id="presentation-container">
+
+        <!-- Slide 1: Title Slide -->
+        <div class="slide active" data-title="Title Slide">
+            <h1 class="text-5xl md:text-6xl font-bold text-indigo-600 mb-6">Udaan Mahila Manch</h1>
+            <h2 class="text-3xl md:text-4xl font-semibold mb-8">Annual Report 2024-25</h2>
+            <p class="text-xl md:text-2xl text-gray-600 italic">A Women-Led Federation for Empowerment and Livelihood</p>
+            <p class="text-lg md:text-xl text-gray-500 mt-2">Alwar, Rajasthan</p>
+        </div>
+
+        <!-- Slide 2: About Udaan Mahila Manch -->
+        <div class="slide" data-title="About Us">
+            <h2 class="text-4xl font-bold mb-10 text-indigo-600">About Udaan Mahila Manch</h2>
+            <ul class="text-left text-xl md:text-2xl space-y-6 list-disc pl-6 max-w-3xl">
+                <li><strong class="font-semibold">Who We Are:</strong> A registered (Feb 2018), women-led federation of Self-Help Groups (SHGs).</li>
+                <li><strong class="font-semibold">Our Foundation:</strong> An institution built "by women, for women," promoted under the SPECTRA Livelihood Program.</li>
+                <li><strong class="font-semibold">What We Do:</strong> Serve as a collective platform for rural women to strengthen leadership, achieve financial independence, and participate in community development.</li>
+            </ul>
+        </div>
+
+        <!-- Slide 3: Our Vision & Mission -->
+        <div class="slide" data-title="Vision & Mission">
+            <h2 class="text-4xl font-bold mb-10 text-indigo-600">Our Vision & Mission</h2>
+            <div class="flex flex-col md:flex-row gap-8 w-full max-w-5xl">
+                <!-- Vision -->
+                <div class="w-full md:w-1/2 bg-indigo-50 p-8 rounded-lg shadow-sm text-left">
+                    <h3 class="text-2xl font-bold text-indigo-700 mb-4">Vision</h3>
+                    <p class="text-lg">To build a <strong class="font-semibold">self-reliant, inclusive, and empowered community</strong> of rural women capable of driving social, economic, and environmental transformation at the grassroots level.</p>
+                </div>
+                <!-- Mission -->
+                <div class="w-full md:w-1/2 bg-gray-50 p-8 rounded-lg shadow-sm text-left">
+                    <h3 class="text-2xl font-bold text-gray-700 mb-4">Mission</h3>
+                    <p class="text-lg">To promote women’s empowerment through:</p>
+                    <ul class="list-disc pl-5 mt-2 space-y-1">
+                        <li>Capacity building & collective entrepreneurship.</li>
+                        <li>Financial literacy & digital inclusion.</li>
+                        <li>Access to diversified livelihood opportunities.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Our Three-Tier Structure -->
+        <div class="slide" data-title="Our Structure">
+            <h2 class="text-4xl font-bold mb-10 text-indigo-600">Our Three-Tier Structure</h2>
+            <p class="text-xl mb-8">A bottom-up governance model ensuring grassroots participation.</p>
+            <div class="space-y-6 w-full max-w-2xl text-left">
+                <!-- Tier 1 -->
+                <div class="bg-indigo-600 text-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-2xl font-bold">1. Apex Body: Udaan Mahila Manch</h3>
+                    <p class="text-lg opacity-90 italic">(Strategy, Governance, Partnerships, Advocacy)</p>
+                </div>
+                <!-- Tier 2 -->
+                <div class="bg-indigo-400 text-white p-6 rounded-lg shadow-md ml-8">
+                    <h3 class="text-2xl font-bold">2. Mid-Level: Cluster-Level Federations (CLFs)</h3>
+                    <p class="text-lg opacity-90 italic">(Managerial, Financial & Technical Support to SHGs)</p>
+                </div>
+                <!-- Tier 3 -->
+                <div class="bg-indigo-200 text-indigo-900 p-6 rounded-lg shadow-md ml-16">
+                    <h3 class="text-2xl font-bold">3. Foundation: Self-Help Groups (SHGs)</h3>
+                    <p class="text-lg opacity-90 italic">(10-12 women per group for savings, credit & micro-enterprise)</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 5: Core Pillars of Empowerment -->
+        <div class="slide" data-title="Core Pillars">
+            <h2 class="text-4xl font-bold mb-10 text-indigo-600">Core Pillars of Empowerment</h2>
+            <p class="text-xl mb-8">Our strategy is built on three interconnected pillars:</p>
+            <div class="space-y-6 text-2xl font-semibold max-w-xl w-full">
+                <div class="bg-gray-50 p-6 rounded-lg shadow-sm border-l-4 border-indigo-500">
+                    1. SHG Formation & Capacity Building
+                </div>
+                <div class="bg-gray-50 p-6 rounded-lg shadow-sm border-l-4 border-indigo-500">
+                    2. Financial Inclusion & Digitization
+                </div>
+                <div class="bg-gray-50 p-6 rounded-lg shadow-sm border-l-4 border-indigo-500">
+                    3. Sustainable Livelihood Initiatives
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Pillar 1: SHG Formation & Capacity Building -->
+        <div class="slide" data-title="Pillar 1: Capacity Building">
+            <h2 class="text-4xl font-bold mb-10 text-indigo-600">Pillar 1: SHG & Capacity Building</h2>
+            <div class="text-left max-w-4xl w-full text-xl space-y-6">
+                <p><strong class="font-semibold text-indigo-700">Foundation:</strong> Strengthening 265 SHGs with over 3,200 members.</p>
+                
+                <div>
+                    <h3 class="font-semibold text-indigo-700 mb-2">Key Training Areas:</h3>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li>Group Management & Record Keeping</li>
+                        <li>Financial Literacy & Savings</li>
+                        <li>Leadership Development</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="font-semibold text-indigo-700 mb-2">Community Cadres (Sakhis):</h3>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li><strong class="font-medium">Pashu Sakhis</strong> (Livestock Friends)</li>
+                        <li><strong class="font-medium">Krishi Sakhis</strong> (Agriculture Friends)</li>
+                        <li><strong class="font-medium">Adhikar Sakhis</strong> (Rights Friends)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Pillar 2: Financial Inclusion & Digitization -->
+        <div class="slide" data-title="Pillar 2: Digitization">
+            <h2 class="text-4xl font-bold mb-10 text-indigo-600">Pillar 2: Financial Inclusion & Digitization</h2>
+            <div class="text-left max-w-4xl w-full text-xl space-y-6">
+                <p><strong class="font-semibold text-indigo-700">Key Project:</strong> NABARD’s E-Shakti Project.</p>
+                <p><strong class="font-semibold text-indigo-700">What it is:</strong> Digitizing all SHG financial records (savings, loans, repayments) using smartphones.</p>
+                <p><strong class="font-semibold text-indigo-700">Our Progress:</strong> Shifted from group-level entry to a <strong class="font-medium">centralized, Federation-level digital system</strong>, ensuring transparency and credibility.</p>
+                <p><strong class="font-semibold text-indigo-700">Impact:</strong></p>
+                <ul class="list-disc pl-6 space-y-2">
+                    <li><strong class="font-medium">80% of SHGs are digitized.</strong></li>
+                    <li>Improved credit linkages and faster loan appraisals from banks.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 8: Pillar 3: Livelihood Initiatives (Part 1) -->
+        <div class="slide" data-title="Pillar 3: Livelihoods (1/2)">
+            <h2 class="text-4xl font-bold mb-10 text-indigo-600">Pillar 3: Livelihood Initiatives (1/2)</h2>
+            <div class="flex flex-col md:flex-row gap-8 w-full max-w-5xl text-left">
+                <!-- Agriculture -->
+                <div class="w-full md:w-1/2 bg-green-50 p-8 rounded-lg shadow-sm border-l-4 border-green-500">
+                    <h3 class="text-2xl font-bold text-green-700 mb-4">Agriculture-Based Livelihoods</h3>
+                    <ul class="list-disc pl-5 mt-2 space-y-2 text-lg">
+                        <li>Led by <strong class="font-medium">Krishi Sakhis</strong>.</li>
+                        <li>Training in soil health, organic composting, and kitchen gardens.</li>
+                        <li>Market linkage via the <strong class="font-medium">Spectra Adarsh Utpadak Mahila Producer Company Ltd.</strong></li>
+                    </ul>
+                </div>
+                <!-- Dairy -->
+                <div class="w-full md:w-1/2 bg-blue-50 p-8 rounded-lg shadow-sm border-l-4 border-blue-500">
+                    <h3 class="text-2xl font-bold text-blue-700 mb-4">Dairy-Based Livelihoods</h3>
+                    <ul class="list-disc pl-5 mt-2 space-y-2 text-lg">
+                        <li>Led by <strong class="font-medium">Pashu Sakhis</strong>.</li>
+                        <li><strong class="font-medium">Milk Procurement Points (MPPs)</strong> managed by SHG members ensure fair pricing.</li>
+                        <li><strong class="font-medium">Impact: 40% increase in milk yield</strong> in target areas.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 9: Pillar 3: Livelihood Initiatives (Part 2) -->
+        <div class="slide" data-title="Pillar 3: Livelihoods (2/2)">
+            <h2 class="text-4xl font-bold mb-10 text-indigo-600">Pillar 3: Livelihood Initiatives (2/2)</h2>
+            <div class="flex flex-col md:flex-row gap-8 w-full max-w-5xl text-left">
+                <!-- Goat -->
+                <div class="w-full md:w-1/2 bg-yellow-50 p-8 rounded-lg shadow-sm border-l-4 border-yellow-500">
+                    <h3 class="text-2xl font-bold text-yellow-700 mb-4">Goat-Based Livelihoods</h3>
+                    <ul class="list-disc pl-5 mt-2 space-y-2 text-lg">
+                        <li>Profitable enterprise for <strong class="font-medium">2,600+ families</strong>.</li>
+                        <li>Focus on scientific practices, breed selection, and veterinary care.</li>
+                        <li>Market linkage through the Producer Company.</li>
+                    </ul>
+                </div>
+                <!-- Micro-Enterprises -->
+                <div class="w-full md:w-1/2 bg-purple-50 p-8 rounded-lg shadow-sm border-l-4 border-purple-500">
+                    <h3 class="text-2xl font-bold text-purple-700 mb-4">Women's Micro-Enterprises</h3>
+                    <ul class="list-disc pl-5 mt-2 space-y-2 text-lg">
+                        <li>Non-farm income diversification.</li>
+                        <li>Support for setting up grocery stores, tailoring units, cosmetic shops, and animal feed outlets.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: Key Achievements at a Glance -->
+        <div class="slide" data-title="Key Achievements">
+            <h2 class="text-4xl font-bold mb-12 text-indigo-600">Key Achievements at a Glance</h2>
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-x-8 gap-y-10 w-full max-w-5xl">
+                <!-- Stat 1 -->
+                <div class="text-center bg-gray-50 p-6 rounded-lg shadow-sm">
+                    <span class="text-5xl font-bold text-indigo-600">265</span>
+                    <p class="text-xl mt-2">Self-Help Groups (SHGs) Formed</p>
+                </div>
+                <!-- Stat 2 -->
+                <div class="text-center bg-gray-50 p-6 rounded-lg shadow-sm">
+                    <span class="text-5xl font-bold text-indigo-600">3,200+</span>
+                    <p class="text-xl mt-2">Active Women Members</p>
+                </div>
+                <!-- Stat 3 -->
+                <div class="text-center bg-gray-50 p-6 rounded-lg shadow-sm">
+                    <span class="text-5xl font-bold text-indigo-600">2</span>
+                    <p class="text-xl mt-2">Women-Owned Producer Companies</p>
+                </div>
+                <!-- Stat 4 -->
+                <div class="text-center bg-gray-50 p-6 rounded-lg shadow-sm">
+                    <span class="text-5xl font-bold text-indigo-600">60+</span>
+                    <p class="text-xl mt-2">Community Cadres (Sakhis) Trained</p>
+                </div>
+                <!-- Stat 5 -->
+                <div class="text-center bg-gray-50 p-6 rounded-lg shadow-sm">
+                    <span class="text-5xl font-bold text-indigo-600">80%</span>
+                    <p class="text-xl mt-2">of SHGs Digitized via E-Shakti</p>
+                </div>
+                <!-- Stat 6 -->
+                <div class="text-center bg-gray-50 p-6 rounded-lg shadow-sm">
+                    <span class="text-5xl font-bold text-indigo-600">30-40%</span>
+                    <p class="text-xl mt-2">Rise in Household Income</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 11: Success Stories: The Human Impact -->
+        <div class="slide" data-title="Success Stories">
+            <h2 class="text-4xl font-bold mb-10 text-indigo-600">Success Stories: The Human Impact</h2>
+            <div class="flex flex-col md:flex-row gap-8 w-full max-w-5xl text-left">
+                <!-- Manju Devi -->
+                <div class="w-full md:w-1/2 bg-gray-50 p-8 rounded-lg shadow-sm">
+                    <h3 class="text-2xl font-bold text-indigo-700 mb-2">Manju Devi (Hazipur Village)</h3>
+                    <p class="text-lg italic font-medium mb-4">"From Homemaker to Community Leader"</p>
+                    <ul class="list-disc pl-5 space-y-2 text-lg">
+                        <li>Became a confident SHG leader and Community Resource Person (CRP).</li>
+                        <li>Now mobilizes other women, helps form new SHGs, and voices community issues at the Panchayat level.</li>
+                    </ul>
+                </div>
+                <!-- Suresh Bala -->
+                <div class="w-full md:w-1/2 bg-gray-50 p-8 rounded-lg shadow-sm">
+                    <h3 class="text-2xl font-bold text-indigo-700 mb-2">Suresh Bala (Ratakhurd Village)</h3>
+                    <p class="text-lg italic font-medium mb-4">"Leading Livelihood Change"</p>
+                    <ul class="list-disc pl-5 space-y-2 text-lg">
+                        <li>Adopted modern dairy and goat-rearing practices.</li>
+                        <li><strong class="font-medium">Doubled her household income</strong>, enabling her to expand her livestock and ensure her daughters' education.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 12: Our Key Partners & Collaborators -->
+        <div class="slide" data-title="Our Partners">
+            <h2 class="text-4xl font-bold mb-10 text-indigo-600">Our Key Partners & Collaborators</h2>
+            <p class="text-xl mb-8">Our work is made possible through strong partnerships:</p>
+            <div class="text-left max-w-2xl w-full text-xl space-y-6">
+                <ul class="list-disc pl-6 space-y-4">
+                    <li><strong class="font-semibold text-gray-800">NABARD:</strong> Key partner for the E-Shakti Project and the Rural Mart initiative.</li>
+                    <li><strong class="font-semibold text-gray-800">SPECTRA:</strong> The promoting organization providing crucial technical, field, and mentoring support.</li>
+                    <li><strong class="font-semibold text-gray-800">REC Limited (CSR)</strong></li>
+                    <li><strong class="font-semibold text-gray-800">Indian Red Cross Society</strong></li>
+                    <li><strong class="font-semibold text-gray-800">District Administration & Line Departments</strong></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 13: The Way Forward: Future Plans -->
+        <div class="slide" data-title="Future Plans">
+            <h2 class="text-4xl font-bold mb-10 text-indigo-600">The Way Forward: Future Plans</h2>
+            <div class="text-left max-w-3xl w-full text-xl space-y-6">
+                <ul class="list-disc pl-6 space-y-3">
+                    <li><strong class="font-medium">Expand Outreach:</strong> Extend the SHG network to new villages, aiming for <strong class="font-medium">2,000 new members</strong>.</li>
+                    <li><strong class="font-medium">Scale Enterprises:</strong> Strengthen and scale the two women-led Producer Companies.</li>
+                    <li><strong class="font-medium">Deepen Digital Integration:</strong> Enhance digital monitoring systems for real-time tracking.</li>
+                    <li><strong class="font-medium">Promote Climate-Resilience:</strong> Train farmers in climate-smart agriculture and water conservation.</li>
+                    <li><strong class="font-medium">Engage Youth:</strong> Launch skill development and enterprise programs for rural youth.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 14: Thank You -->
+        <div class="slide" data-title="Thank You">
+            <h1 class="text-5xl md:text-6xl font-bold text-indigo-600 mb-8">Thank You</h1>
+            <h2 class="text-3xl md:text-4xl font-semibold mb-8">Udaan Mahila Manch</h2>
+            <p class="text-2xl md:text-3xl text-gray-600 italic">Dignity, Voice, and Empowerment</p>
+        </div>
+
+        <!-- Navigation Controls -->
+        <div id="nav-controls">
+            <button id="prev-btn" class="nav-button" disabled>Previous</button>
+            <span id="slide-counter">Slide 1 / 14</span>
+            <button id="next-btn" class="nav-button">Next</button>
+        </div>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const slides = document.querySelectorAll('.slide');
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const slideCounter = document.getElementById('slide-counter');
+            
+            let currentSlide = 0;
+            const totalSlides = slides.length;
+
+            function showSlide(slideIndex) {
+                // Hide all slides
+                slides.forEach(slide => {
+                    slide.classList.remove('active');
+                });
+
+                // Show the target slide
+                if (slides[slideIndex]) {
+                    slides[slideIndex].classList.add('active');
+                }
+
+                // Update slide counter
+                slideCounter.textContent = `Slide ${slideIndex + 1} / ${totalSlides}`;
+
+                // Update button states
+                prevBtn.disabled = (slideIndex === 0);
+                nextBtn.disabled = (slideIndex === totalSlides - 1);
+            }
+
+            // Event Listeners for buttons
+            nextBtn.addEventListener('click', () => {
+                if (currentSlide < totalSlides - 1) {
+                    currentSlide++;
+                    showSlide(currentSlide);
+                }
+            });
+
+            prevBtn.addEventListener('click', () => {
+                if (currentSlide > 0) {
+                    currentSlide--;
+                    showSlide(currentSlide);
+                }
+            });
+
+            // Keyboard navigation
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight' || e.key === ' ') { // Spacebar or Right Arrow
+                    e.preventDefault(); // Prevent spacebar from scrolling
+                    if (currentSlide < totalSlides - 1) {
+                        currentSlide++;
+                        showSlide(currentSlide);
+                    }
+                } else if (e.key === 'ArrowLeft') { // Left Arrow
+                    if (currentSlide > 0) {
+                        currentSlide--;
+                        showSlide(currentSlide);
+                    }
+                }
+            });
+
+            // Initial setup
+            showSlide(currentSlide);
+        });
+    </script>
+</body>
+</html>
